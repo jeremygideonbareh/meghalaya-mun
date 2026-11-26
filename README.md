@@ -10,11 +10,11 @@ The logo comes from the official artwork (`source-photos/logo/mmun-logo.png`). `
 
 ## Motion
 
-GSAP 3.15 with ScrollTrigger, ScrollSmoother, SplitText and DrawSVG, all in `src/lib/cinema.ts`. Sections opt in through `data-*` attributes. The title sequence is inline in `index.html` so it plays before any JavaScript loads. A Motion toggle in the header lets anyone switch animation off; people whose system asks for reduced motion start with it off.
+GSAP 3.15 with ScrollTrigger, ScrollSmoother, SplitText and DrawSVG, all in `src/lib/cinema.ts`. Sections opt in through `data-*` attributes. The title sequence is inline in `index.html` so it plays before any JavaScript loads. The site runs at full motion for everyone by default, on phones as well as desktops (ScrollSmoother glides touch scrolling too). A Motion toggle in the header lets anyone switch it off, and that choice is remembered.
 
 ## Type
 
-Ranade by Indian Type Foundry (Fontshare, ITF Free Font License, self-hosted in `public/fonts/`), with Geist and Geist Mono.
+Ranade by Indian Type Foundry (Fontshare, ITF Free Font License), with Geist and Geist Mono. The full Ranade faces live in `source-fonts/`; `python tools/subset_fonts.py` cuts them down to the Latin glyphs the page can show and writes what the site loads into `public/fonts/`.
 
 ## Develop
 

@@ -23,14 +23,19 @@ export function startCinema() {
   const ctx = gsap.context(() => {
     const mm = gsap.matchMedia()
 
-    // ---- Smooth scrolling with parallax effects (desktop pointers) ----
-    mm.add(`${DESKTOP} and ${FINE}`, () => {
+    // ---- Smooth scrolling with parallax effects, everywhere ----
+    // Touch gets a shorter glide and normalised scrolling, so the gesture
+    // still feels like the phone's own and the address bar behaves.
+    // `always` keeps the callback running on touch, where `fine` is false
+    mm.add({ fine: FINE, always: '(min-width: 0px)' }, (context) => {
+      const fine = context.conditions?.fine ?? true
       const smoother = ScrollSmoother.create({
         wrapper: '#smooth-wrapper',
         content: '#smooth-content',
         smooth: 1.15,
+        smoothTouch: fine ? 0 : 0.35,
         effects: true,
-        normalizeScroll: false,
+        normalizeScroll: !fine,
       })
       // the menu steers the page through this
       ;(window as Window & { __mmunSmoother?: ScrollSmoother }).__mmunSmoother = smoother

@@ -11,6 +11,15 @@
     <meta name="theme-color" content="#7d0000" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="preload" href="/fonts/ranade-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/ranade-variable-italic.woff2" as="font" type="font/woff2" crossorigin />
+    <link
+      rel="preload"
+      as="image"
+      href="/img/refugee-challenge-480.webp"
+      imagesrcset="/img/refugee-challenge-480.webp 480w, /img/refugee-challenge-800.webp 800w, /img/refugee-challenge-1039.webp 1039w"
+      imagesizes="100vw"
+      fetchpriority="high"
+    />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Meghalaya Model United Nations" />
     <meta property="og:description" content="Renovar · Renasci · Renascentia. The 7th International Shillong Edition." />
@@ -18,15 +27,14 @@
     <meta property="og:url" content="https://meghalayamun.in/" />
 
     <script>
-      // Motion switch, before the first paint: the visitor's choice wins,
-      // otherwise follow what their system asks for.
+      // Motion switch, before the first paint. The site runs at full motion
+      // for everyone; only the visitor's own choice in the header turns it off.
       ;(function () {
         var saved = null
         try {
           saved = localStorage.getItem('mmun-motion')
         } catch (e) {}
-        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-        document.documentElement.dataset.motion = saved || (reduce ? 'off' : 'on')
+        document.documentElement.dataset.motion = saved || 'on'
       })()
     </script>
 
@@ -179,7 +187,7 @@
         if (html.dataset.motion === 'off') return
         var el = document.getElementById('intro-count')
         var start = 0
-        var dur = 1600
+        var dur = 1000
         var counted = false
         function tick(now) {
           if (!start) start = now
@@ -202,7 +210,7 @@
         }
         if (document.fonts && document.fonts.load) document.fonts.load('500 64px Ranade').then(begin, begin)
         else begin()
-        setTimeout(begin, 900)
+        setTimeout(begin, 400)
         var opened = false
         function open() {
           if (opened) return
@@ -217,7 +225,7 @@
           if (counted && html.classList.contains('app-ready')) open()
         }
         window.addEventListener('app:ready', maybeOpen)
-        setTimeout(open, 4200)
+        setTimeout(open, 2600)
       })()
     </script>
     <script type="module" src="/src/main.tsx"></script>

@@ -1,6 +1,11 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
-import { Menu } from './Menu'
+import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react'
 import { Crown, Wordmark } from './ui'
+
+// The drawer is a third of the page's JavaScript and nobody sees it until
+// they ask for it, so it travels in its own file. Hovering the button (or
+// an idle moment) fetches it, and by the time the click lands it is there.
+const Menu = lazy(() => import('./Menu').then((m) => ({ default: m.Menu })))
+const loadMenu = () => import('./Menu')
 
 export function Chrome() {
   return (
@@ -34,8 +39,16 @@ function Cursor() {
 
 function Nav() {
   const [open, setOpen] = useState(false)
+  // once the drawer has been asked for it stays mounted, closed
+  const [wanted, setWanted] = useState(false)
   const opener = useRef<HTMLButtonElement>(null)
   const close = useCallback(() => setOpen(false), [])
+
+  useEffect(() => {
+    const idle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 1500))
+    const id = idle(() => void loadMenu())
+    return () => window.cancelIdleCallback?.(id as number)
+  }, [])
 
   return (
     <>
@@ -69,7 +82,12 @@ function Nav() {
             <button
               ref={opener}
               type="button"
-              onClick={() => setOpen(true)}
+              onClick={() => {
+                setWanted(true)
+                setOpen(true)
+              }}
+              onPointerEnter={loadMenu}
+              onFocus={loadMenu}
               aria-expanded={open}
               aria-controls="menu"
               className="flex min-h-11 min-w-11 items-center justify-center gap-3 rounded-full bg-ink px-3.5 text-sm font-bold ring-2 ring-paper/85 min-[400px]:px-5 tracking-[0.2em] text-white uppercase shadow-[0_6px_24px_-12px_rgb(43_9_6/0.6)] transition-colors hover:bg-un"
@@ -85,7 +103,11 @@ function Nav() {
         </div>
       </header>
 
-      <Menu open={open} onClose={close} opener={opener} />
+      {wanted && (
+        <Suspense fallback={null}>
+          <Menu open={open} onClose={close} opener={opener} />
+        </Suspense>
+      )}
     </>
   )
 }
